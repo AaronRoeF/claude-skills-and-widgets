@@ -4,8 +4,9 @@ description: >
   Use when the user says "yearly wrapped [person]", "wrapped [person]", "[person] wrapped",
   "our year in texts", "year in review with [person]", or "wrap up my year with [person]".
   Writes a Spotify-Wrapped-style year in review for ONE relationship from the user's own
-  texts and mail: funny first, then honest, then tender, delivered to their phone as a run
-  of iMessages with GIFs. Every number comes from `bin/wrapped-stats` and every quote from
+  texts and mail: by default a tribute that shows, from the messages themselves, how much
+  the user loves and respects that person, with a couple of jokes; a roast on request.
+  Delivered as a run of iMessages with GIFs. Every number comes from `bin/wrapped-stats` and every quote from
   the year's transcript. macOS with exo-mesh installed. Do NOT use for a group chat or an
   all-contacts ranking (exo-mesh has neither yet), or to profile someone.
 ---
@@ -35,16 +36,35 @@ OUTPUT:
   "send it to them" -> a shareable version, shown to the user first, sent only on their yes.
 
 KEY IDEA:
-  A Wrapped roasts the user and celebrates the friend. Most jokes land on the reader; the
-  friend gets one or two gentle ones and a lot of credit. The laughs earn the true thing.
+  By default a Wrapped is a tribute: it uses the year's own messages to show the person
+  how much the user loves and respects them, with a couple of jokes. A roast is the other
+  mode, on request and for group threads.
 -->
 
-# wrapped — Roast Yourself, Celebrate Your Friend
+# wrapped — Show Them, With Receipts
 
 **WHY:** Friendships live in a phone that nobody scrolls back through. A Wrapped makes one year of one friendship visible in two minutes: what it was, what was funny about it, who showed up, and what it is owed next year.
 **WHO:** The user, about one person at a time. They are the reader, and the jokes land on them at least as hard as on the friend.
 **HOW:** `bin/wrapped-stats` counts; you read the transcript and write; `bin/wrapped-send` texts it. Numbers are never typed from memory.
 **WHAT:** Eight cards, in order: Cold open, The numbers, The calendar, Your genres, Signature moves, Awards, The turn, Next year. Fun for six cards, sentimental for two.
+
+---
+
+## Two modes
+
+**Tribute (the default).** The Wrapped uses the year's messages to show the person how much the user loves and respects them, with a couple of jokes. The receipts carry it, and the best receipts are the user's own messages:
+
+- asked for their advice, or said "I need you"
+- apologized properly, or redid an apology
+- invited them (the trip, the call, the dinner), most of all when it was "I don't need you there, I want you there"
+- showed up, walked over, made time, answered at a bad hour
+- checked in, remembered, sent the photo
+- said it outright: "love you", "proud of you", "thank you for"
+- who starts the conversations, as a number
+
+Shape: an opening that says why this exists; six to nine receipts, each followed by one plain line on what it shows; two or three jokes in the middle, mostly on the user; a close that says it outright. One to three GIFs, on the jokes and the close. The line after a receipt may say what it shows about the user ("He didn't need you there. He wanted you there."). It still never says what the friend felt. Check what a short quote meant before leaning on it: "Good call" after a phone call is about the phone call.
+
+**Roast (when asked for one, and for group threads).** The eight cards in step 4, mostly jokes. In a group thread everyone gets roasted, in the thread's own tone, and anything off-color appears only as a direct quote from someone in the thread. The connective text stays clean, so the joke is theirs and never the assistant's. No slurs, nothing about anyone's children, nothing sensitive about people outside the thread. It may run to 30 messages.
 
 ---
 
@@ -80,6 +100,8 @@ Make four short lists. A Wrapped written without them comes out as a stats repor
 4. **The gap.** What the numbers say is missing or one-sided: silences, who starts, a drop against last year, an invitation that never got a date.
 
 ### 4. Write the eight cards, one text each
+
+This is the roast's structure. A tribute keeps the same one-bit-per-text format and takes its shape from "Two modes" above.
 
 Each card is one to three short texts, **one bit per text**. A text is two to four short lines and 250 characters at most: the setup, a blank line, the punchline. Plain text, no markdown, and no section labels after the title text: the order carries the structure. A phone shows about three of these to a screen, so each one has to be worth its own bubble.
 
