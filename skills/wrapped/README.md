@@ -1,23 +1,42 @@
 # Wrapped
 
-A Spotify-Wrapped-style year in review for one friendship, written from your own texts and mail. It is funny for six cards, then honest, then kind, and it arrives on your phone as a run of iMessages with a few GIFs.
+A year in review for one relationship, written from your own texts and mail and delivered as a run of iMessages with a few GIFs. One word picks the mode:
 
-An invented example, to show the shape:
+| You say | You get |
+| --- | --- |
+| `wrap Dana Reyes` | **Nice** (the default) |
+| `wrap nice Dana Reyes` | **Nice** |
+| `wrap mean Dana Reyes` | **Mean** |
 
-> **Cold open.** Half of your 2026 with Dana happened on two days. Both were arguments about sourdough.
+- **Nice** uses the year's own messages to show the person how much you love, admire and respect them, with a couple of jokes.
+- **Mean** is a roast, mostly of you.
+
+An invented example of nice, to show the shape:
+
+> In May she asked what you can't eat before she cooked for you.
 >
-> **Awards.** *The 7 AM Filibuster* goes to you, for 31 messages before breakfast on Feb 4. *Most Patient Person in California* goes to Dana, who answered all 31.
+> Sep 12 you told her the offer came through. Her reply, inside a minute: "About time."
 >
-> **The turn.** In May she asked what you can't eat before she cooked for you. She opened 19 of your 26 conversations this year.
+> A joke, because you asked for one: Feb 4 you sent her 31 messages before breakfast. She answered all 31.
 >
-> **Next year.** She invited you to dinner on Oct 3 and it still has no date. Give it one.
+> She opened 19 of your 26 conversations this year. You noticed.
 
 ## What makes it work
 
-- **No receipt, no joke.** `bin/wrapped-stats` counts everything, and every joke has to stand on one of its numbers or on a quote from the year.
-- **You take the hardest hits.** It is your phone and you are the reader.
-- **The turn has no jokes.** It never says what someone felt, only what they wrote and when.
+- **Receipts, not adjectives.** `bin/wrapped-stats` counts everything, and every line stands on one of its numbers or on something that was really said.
+- **A quote is a setup, never the joke.** One bit per text, a punchline in each joke, a GIF that fits the bit.
+- **It never says what the other person felt.** Only what they wrote and when.
 - **It goes to your phone first.** `bin/wrapped-send` will not text anyone else unless you have read that exact version and said send.
+
+## Dependencies
+
+| Needs | Why | Where |
+| --- | --- | --- |
+| **exo-mesh** v0.7.0 or later | The local, read-only replica of your mail and iMessage. The skill calls `exo-mesh relationship` and `exo-mesh conversation` | [github.com/AaronRoeF/exo-mesh](https://github.com/AaronRoeF/exo-mesh) |
+| macOS with Messages signed in | Reading your texts and sending the Wrapped | built in |
+| Python 3.9 or later | The two tools in `bin/`. Standard library only | [python.org](https://www.python.org/downloads/) |
+| Claude with a shell | Runs the skill | [Claude Code](https://claude.com/claude-code) |
+| Tenor | Where the GIFs come from. No account or key | [tenor.com](https://tenor.com) |
 
 ## What you need
 
@@ -47,11 +66,11 @@ The first send asks macOS for permission to control Messages.
 
 ## Limits
 
-- One person at a time. No group chats and no "who did I text most" ranking.
+- The tools cover one person at a time. A group thread has to be read straight from the local message replica, and there is no "who did I text most" ranking.
 - Texts and mail only. Calls and time spent in the same room are invisible, so a quiet year in the data may have been a year spent in person.
 
 ## Check it
 
 ```bash
-bash tests/test-wrapped.sh     # 33 checks; uses a fake exo-mesh and a fake osascript, sends nothing
+bash tests/test-wrapped.sh     # 34 checks; uses a fake exo-mesh and a fake osascript, sends nothing
 ```

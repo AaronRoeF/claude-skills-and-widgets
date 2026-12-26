@@ -8,7 +8,7 @@ A skill is a folder of instructions, and sometimes small tools, that Claude load
 
 | Skill | What it does | Needs |
 | --- | --- | --- |
-| [Wrapped](skills/wrapped) | A Spotify-Wrapped-style year in review for one friendship, from your own texts and mail: funny, then honest, then kind. Texted to your phone with GIFs | A Mac, Messages, [exo-mesh](https://github.com/AaronRoeF/exo-mesh) |
+| [Wrapped](skills/wrapped) | A year in review for one relationship, from your own texts and mail. `wrap nice` (the default) shows the person how much you love, admire and respect them, with a couple of jokes; `wrap mean` is a roast. Texted with GIFs | A Mac, Messages, [exo-mesh](https://github.com/AaronRoeF/exo-mesh) |
 
 ## Widgets
 

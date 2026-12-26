@@ -8,8 +8,8 @@ description: >
   texts and mail: by default a tribute that shows, from the messages themselves, how much
   the user loves and respects that person, with a couple of jokes; "mean" makes it a roast.
   Delivered as a run of iMessages with GIFs. Every number comes from `bin/wrapped-stats` and every quote from
-  the year's transcript. macOS with exo-mesh installed. Do NOT use for a group chat or an
-  all-contacts ranking (exo-mesh has neither yet), or to profile someone.
+  the year's transcript. macOS with exo-mesh installed. Do NOT use for an all-contacts
+  ranking (exo-mesh has none yet), or to profile someone.
 ---
 
 <!--
@@ -28,7 +28,7 @@ WHEN TO USE:
   - "wrap Dana Reyes" / "wrap nice Dana Reyes" / "wrap mean Dana Reyes" / "yearly wrapped Dana Reyes 2025"
 
 WHEN NOT TO USE:
-  - Group chats, "who did I text most this year"   -> not available (exo-mesh v1)
+  - "Who did I text most this year"                 -> not available (exo-mesh v1)
   - A profile of what drives someone               -> not this skill
 
 OUTPUT:
@@ -249,6 +249,6 @@ None. `bin/wrapped-stats` shells out to [`exo-mesh`](https://github.com/AaronRoe
 
 ## Limits
 
-- One person at a time. No group chats, no "top contacts of the year": exo-mesh v1 has no all-contacts sweep.
+- The tools cover one person at a time. A group thread has to be read straight from the local message replica (exo-mesh has no group reader yet), with the same mode rules. There is no "top contacts of the year": exo-mesh has no all-contacts sweep.
 - Texts and mail only. Calls, FaceTime and time spent in the same room are invisible, so a quiet year in the data may be a year spent in person. Say so when the transcript hints at it ("great to see you").
 - Photos show as `[photo]`; the tool counts them but cannot see them.
