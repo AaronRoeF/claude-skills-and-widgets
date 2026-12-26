@@ -35,7 +35,7 @@ An invented example, to show the shape:
    export WRAPPED_PREFIX="🤖 "             # optional: starts every text, so you can tell an assistant wrote it
    ```
 3. If `exo-mesh` is not on your PATH, set `EXO_MESH_BIN` to where it lives.
-4. Ask Claude: `yearly wrapped Dana Reyes`.
+4. Ask Claude: `wrap Dana Reyes` (nice, the default) or `wrap mean Dana Reyes` (a roast).
 
 The first send asks macOS for permission to control Messages.
 

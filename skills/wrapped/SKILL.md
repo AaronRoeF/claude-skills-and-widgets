@@ -1,11 +1,12 @@
 ---
 name: wrapped
 description: >
-  Use when the user says "yearly wrapped [person]", "wrapped [person]", "[person] wrapped",
-  "our year in texts", "year in review with [person]", or "wrap up my year with [person]".
+  Use when the user says "wrap [person]", "wrap nice [person]", "wrap mean [person]", "yearly wrapped
+  [person]", "wrapped [person]", "our year in texts", or "year in review with [person]". The word
+  after "wrap" picks the mode: nice (the default) or mean.
   Writes a Spotify-Wrapped-style year in review for ONE relationship from the user's own
   texts and mail: by default a tribute that shows, from the messages themselves, how much
-  the user loves and respects that person, with a couple of jokes; a roast on request.
+  the user loves and respects that person, with a couple of jokes; "mean" makes it a roast.
   Delivered as a run of iMessages with GIFs. Every number comes from `bin/wrapped-stats` and every quote from
   the year's transcript. macOS with exo-mesh installed. Do NOT use for a group chat or an
   all-contacts ranking (exo-mesh has neither yet), or to profile someone.
@@ -24,7 +25,7 @@ WHAT IT DOES:
   Mail and texts are merged as sources.
 
 WHEN TO USE:
-  - "yearly wrapped Dana Reyes" / "wrapped Dana Reyes 2025" / "our year in texts"
+  - "wrap Dana Reyes" / "wrap nice Dana Reyes" / "wrap mean Dana Reyes" / "yearly wrapped Dana Reyes 2025"
 
 WHEN NOT TO USE:
   - Group chats, "who did I text most this year"   -> not available (exo-mesh v1)
@@ -36,9 +37,9 @@ OUTPUT:
   "send it to them" -> a shareable version, shown to the user first, sent only on their yes.
 
 KEY IDEA:
-  By default a Wrapped is a tribute: it uses the year's own messages to show the person
-  how much the user loves and respects them, with a couple of jokes. A roast is the other
-  mode, on request and for group threads.
+  Two modes, picked by one word. NICE (the default): the year's own messages show the
+  person how much the user loves, admires and respects them, with a couple of jokes.
+  MEAN: a roast, on request.
 -->
 
 # wrapped — Show Them, With Receipts
@@ -50,9 +51,17 @@ KEY IDEA:
 
 ---
 
-## Two modes
+## Two modes: nice and mean
 
-**Tribute (the default).** The Wrapped uses the year's messages to show the person how much the user loves and respects them, with a couple of jokes. The receipts carry it, and the best receipts are the user's own messages:
+| Says | Mode |
+|---|---|
+| "wrap Dana Reyes" | nice |
+| "wrap nice Dana Reyes" | nice |
+| "wrap mean Dana Reyes" (or "roast") | mean |
+
+No word means nice. The word applies to group threads too. "Wrap" with a year ("wrap nice Dana Reyes 2025") sets the year.
+
+**Nice (the default).** The Wrapped uses the year's messages to show the person how much the user loves, admires and respects them, with a couple of jokes. The receipts carry it, and the best receipts are the user's own messages:
 
 - asked for their advice, or said "I need you"
 - apologized properly, or redid an apology
@@ -64,7 +73,7 @@ KEY IDEA:
 
 Shape: an opening that says why this exists; six to nine receipts, each followed by one plain line on what it shows; two or three jokes in the middle, mostly on the user; a close that says it outright. One to three GIFs, on the jokes and the close. The line after a receipt may say what it shows about the user ("He didn't need you there. He wanted you there."). It still never says what the friend felt. Check what a short quote meant before leaning on it: "Good call" after a phone call is about the phone call.
 
-**Roast (when asked for one, and for group threads).** The eight cards in step 4, mostly jokes. In a group thread everyone gets roasted, in the thread's own tone, and anything off-color appears only as a direct quote from someone in the thread. The connective text stays clean, so the joke is theirs and never the assistant's. No slurs, nothing about anyone's children, nothing sensitive about people outside the thread. It may run to 30 messages.
+**Mean (only when asked).** A roast: the eight cards in step 4, mostly jokes, mostly on the user. In a group thread everyone gets roasted, in the thread's own tone, and anything off-color appears only as a direct quote from someone in the thread. The connective text stays clean, so the joke is theirs and never the assistant's. No slurs, nothing about anyone's children, nothing sensitive about people outside the thread. It may run to 30 messages.
 
 ---
 
@@ -101,7 +110,7 @@ Make four short lists. A Wrapped written without them comes out as a stats repor
 
 ### 4. Write the eight cards, one text each
 
-This is the roast's structure. A tribute keeps the same one-bit-per-text format and takes its shape from "Two modes" above.
+This is the structure of **mean**. **Nice** keeps the same one-bit-per-text format and takes its shape from "Two modes" above.
 
 Each card is one to three short texts, **one bit per text**. A text is two to four short lines and 250 characters at most: the setup, a blank line, the punchline. Plain text, no markdown, and no section labels after the title text: the order carries the structure. A phone shows about three of these to a screen, so each one has to be worth its own bubble.
 
