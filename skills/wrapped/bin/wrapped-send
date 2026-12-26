@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""wrapped-send — deliver a Wrapped as a run of iMessages, texts and GIFs in order
+(skill `wrapped`, SKILL.md beside this folder). macOS only: it drives Messages.app.
+
+  wrapped-send DECK.json [--dry-run]                      to your own phone (the default)
+  wrapped-send DECK.json --to HANDLE --shown-to-owner     to someone else, after you read it
+
+DECK.json: {"messages": [{"text": "…"}, {"gif": "https://media.tenor.com/…gif"}, …]}. A gif is a
+Tenor or Giphy media URL, or a local .gif path. Everything is checked before anything is sent, so
+a bad deck sends nothing: at most 20 messages and 5 GIFs, a text at most 900 characters, a GIF a
+real GIF of at most 8 MB from an allowed host.
+
+Rules the tool holds, so the skill cannot forget them:
+  · WRAPPED_PREFIX, when set, starts every text (added when missing): a mark that tells you, and
+    any agent reading your own thread, that an assistant wrote it.
+  · Anyone but you needs --shown-to-owner, the first text must say an AI wrote it (the letters
+    "AI" as a word), and the send is refused when WRAPPED_UNATTENDED=1. The flag is a statement
+    the caller makes; the skill's rule is that you have read this exact deck and said send.
+  · A GIF is copied under ~/Pictures first and sent as an alias: from /tmp Messages fails with
+    error 25, and a bare POSIX file delivers an empty placeholder (both measured, Dec 2026).
+
+Output: one JSON envelope, {"ok", "outcome", "to", "sent", "verified", "detail"}. `verified` is
+true only when chat.db shows every text without an error and every GIF with transfer_state 5; it
+is null when chat.db cannot be read. Exit 0 sent or a dry run · 1 a send failed part-way (the
+envelope says how far it got) · 2 usage or a deck that fails a check (nothing sent) · 4 refused.
+Env: WRAPPED_SELF (your own iMessage handle; with none the tool refuses, it carries no number
+of its own) · WRAPPED_PREFIX · WRAPPED_OSASCRIPT · WRAPPED_PICTURES · WRAPPED_CHATDB ("none"
+skips the check) · WRAPPED_PAUSE (seconds between messages, default 1.5) · WRAPPED_UNATTENDED.
+Standard library only.
+"""
+import argparse, json, os, re, shutil, sqlite3, subprocess, sys, time, urllib.request
+
+MAX_MESSAGES, MAX_GIFS, MAX_TEXT, MAX_GIF_BYTES = 20, 5, 900, 8 * 1024 * 1024
+GIF_HOST = re.compile(r"https://(?:media\d*\.tenor\.com|c\.tenor\.com|media\d*\.giphy\.com|i\.giphy\.com)/[\w./-]+\.gif\Z")
+SEND_TEXT = 'on run argv\n tell application "Messages" to send (item 2 of argv) to buddy (item 1 of argv)\nend run'
+SEND_FILE = ('on run argv\n set f to (POSIX file (item 2 of argv)) as alias\n'
+             ' tell application "Messages" to send f to buddy (item 1 of argv)\nend run')
+
+
+def out(code, **kw):
+    print(json.dumps(kw, ensure_ascii=False)); sys.exit(code)
+
+
+def self_handle():
+    return os.environ.get("WRAPPED_SELF")
+
+
+def fetch_gif(src, dest):
+    if src.startswith("https://"):
+        if not GIF_HOST.match(src): raise ValueError("GIF host not allowed: %s" % src)
+        with urllib.request.urlopen(urllib.request.Request(src), timeout=20) as r: blob = r.read(MAX_GIF_BYTES + 1)
+    else:
+        with open(os.path.expanduser(src), "rb") as fh: blob = fh.read(MAX_GIF_BYTES + 1)
+    if blob[:6] not in (b"GIF87a", b"GIF89a"): raise ValueError("not a GIF: %s" % src)
+    if len(blob) > MAX_GIF_BYTES: raise ValueError("GIF over 8 MB: %s" % src)
+    with open(dest, "wb") as fh: fh.write(blob)
+
+
+def verify(handle, since, n_text, n_gif):
+    db = os.environ.get("WRAPPED_CHATDB") or os.path.expanduser("~/Library/Messages/chat.db")
+    if db == "none": return None, "chat.db check skipped"
+    try:
+        con = sqlite3.connect("file:%s?mode=ro" % db, uri=True, timeout=5)
+        rows = con.execute(
+            "select m.error, (select group_concat(a.transfer_state) from message_attachment_join j "
+            "join attachment a on a.ROWID = j.attachment_id where j.message_id = m.ROWID) "
+            "from message m join handle h on m.handle_id = h.ROWID where h.id = ? and m.is_from_me = 1 "
+            "and m.date / 1000000000 + 978307200 >= ?", (handle, int(since) - 2)).fetchall()
+    except sqlite3.Error as e:
+        return None, "chat.db unreadable: %s" % e
+    errors = [e for e, _ in rows if e]
+    states = [s for _, st in rows if st for s in str(st).split(",")]
+    ok = not errors and len(rows) >= n_text + n_gif and len(states) >= n_gif and all(s == "5" for s in states)
+    return ok, "chat.db: %d rows, %d attachment(s) %s, %d error(s)" % (len(rows), len(states), sorted(set(states)), len(errors))
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="wrapped-send")
+    ap.add_argument("deck"); ap.add_argument("--to"); ap.add_argument("--shown-to-owner", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    try: a = ap.parse_args()
+    except SystemExit: sys.exit(2)
+    me = self_handle()
+    to = a.to or me
+    if not to: out(2, ok=False, outcome="no-recipient", detail="set WRAPPED_SELF to your own iMessage handle, or pass --to")
+    other = to != me
+    try:
+        msgs = json.load(open(a.deck))["messages"]
+        assert isinstance(msgs, list) and msgs
+    except Exception as e:
+        out(2, ok=False, outcome="bad-deck", detail="cannot read messages from %s: %s" % (a.deck, e))
+    texts = [m for m in msgs if "text" in m]
+    gifs = [m for m in msgs if "gif" in m]
+    problems, prefix = [], os.environ.get("WRAPPED_PREFIX", "")
+    if len(texts) + len(gifs) != len(msgs): problems.append("each message is {\"text\": …} or {\"gif\": …}")
+    if len(msgs) > MAX_MESSAGES: problems.append("%d messages, at most %d" % (len(msgs), MAX_MESSAGES))
+    if len(gifs) > MAX_GIFS: problems.append("%d GIFs, at most %d" % (len(gifs), MAX_GIFS))
+    if not texts or "text" not in msgs[0]: problems.append("the first message must be a text")
+    for i, m in enumerate(texts):
+        t = str(m["text"]).strip()
+        if not t: problems.append("text %d is empty" % (i + 1))
+        m["text"] = t if not prefix or t.startswith(prefix.strip()) else prefix + t
+        if len(m["text"]) > MAX_TEXT: problems.append("text %d is %d characters, at most %d" % (i + 1, len(m["text"]), MAX_TEXT))
+    if other and texts and not re.search(r"\bAI\b", texts[0]["text"]):
+        problems.append("to anyone but you, the first text must say an AI wrote it")
+    if problems: out(2, ok=False, outcome="bad-deck", detail=problems)
+    if other and (not a.shown_to_owner or os.environ.get("WRAPPED_UNATTENDED") == "1"):
+        out(4, ok=False, outcome="refused", to=to,
+            detail="a Wrapped goes to anyone but you only after you have read this exact deck: pass --shown-to-owner, attended")
+
+    pics = os.path.join(os.environ.get("WRAPPED_PICTURES") or os.path.expanduser("~/Pictures"), "wrapped-send", str(int(time.time())))
+    os.makedirs(pics, exist_ok=True)
+    try:
+        for i, m in enumerate(gifs):
+            path = os.path.join(pics, "wrapped-%02d.gif" % (i + 1)); fetch_gif(m["gif"], path); m["path"] = path
+    except Exception as e:
+        shutil.rmtree(pics, ignore_errors=True)
+        out(2, ok=False, outcome="bad-deck", detail="GIF %d: %s" % (len([g for g in gifs if "path" in g]) + 1, e))
+    plan = [("text", m["text"]) if "text" in m else ("gif", m["path"]) for m in msgs]
+    if a.dry_run:
+        shutil.rmtree(pics, ignore_errors=True)
+        out(0, ok=True, outcome="dry-run", to=to, sent=0, verified=None,
+            detail=[k + ": " + (v if k == "text" else os.path.basename(v)) for k, v in plan])
+
+    osa = os.environ.get("WRAPPED_OSASCRIPT") or "osascript"
+    pause, start, sent = float(os.environ.get("WRAPPED_PAUSE", "1.5")), time.time(), 0
+    for kind, val in plan:
+        r = subprocess.run([osa, "-e", SEND_TEXT if kind == "text" else SEND_FILE, to, val], capture_output=True, text=True, timeout=30)
+        if r.returncode != 0:
+            shutil.rmtree(pics, ignore_errors=True)
+            out(1, ok=False, outcome="send-failed", to=to, sent=sent, verified=False,
+                detail="message %d (%s) failed: %s" % (sent + 1, kind, r.stderr.strip()[:200]))
+        sent += 1
+        time.sleep(pause if kind == "text" else pause * 2)
+    ok, detail = None, "chat.db check skipped"
+    for _ in range(10):                       # a GIF's upload finishes a few seconds after the send returns
+        ok, detail = verify(to, start, len(texts), len(gifs))
+        if ok is not False: break
+        time.sleep(3 if pause else 0)
+    shutil.rmtree(pics, ignore_errors=True)
+    out(0, ok=True, outcome="sent", to=to, sent=sent, verified=ok, detail=detail)
+
+
+if __name__ == "__main__":
+    main()

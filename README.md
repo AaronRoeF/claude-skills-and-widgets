@@ -1,10 +1,20 @@
-# Claude iOS Widgets
+# Claude Skills and Widgets
 
-Home Screen and Lock Screen widgets for iPhone and iPad, built by describing them to Claude. No Xcode, no developer account, no App Store review.
+Things built with Claude that you can copy: skills that teach Claude a job, and Home Screen and Lock Screen widgets for iPhone and iPad.
 
-Each widget here is two small files: `widget.js` (what it draws and does) and `widget.json` (its name, the request that made it, and what it is allowed to reach). The Claude app runs them and iOS draws them as native widgets.
+## Skills
+
+A skill is a folder of instructions, and sometimes small tools, that Claude loads when a request matches it.
+
+| Skill | What it does | Needs |
+| --- | --- | --- |
+| [Wrapped](skills/wrapped) | A Spotify-Wrapped-style year in review for one friendship, from your own texts and mail: funny, then honest, then kind. Texted to your phone with GIFs | A Mac, Messages, [exo-mesh](https://github.com/AaronRoeF/exo-mesh) |
 
 ## Widgets
+
+Widgets are built by describing them to Claude. No Xcode, no developer account, no App Store review.
+
+Each widget here is two small files: `widget.js` (what it draws and does) and `widget.json` (its name, the request that made it, and what it is allowed to reach). The Claude app runs them and iOS draws them as native widgets.
 
 | Widget | What it does | Sizes |
 | --- | --- | --- |
@@ -15,7 +25,7 @@ Each widget here is two small files: `widget.js` (what it draws and does) and `w
   <img src="widgets/daily-principle/preview/medium.svg" alt="Daily Principle, medium" height="162">
 </p>
 
-## Build and install
+### Build and install a widget
 
 The full walkthrough is in [docs/TUTORIAL.md](docs/TUTORIAL.md). The short version:
 
@@ -25,11 +35,13 @@ The full walkthrough is in [docs/TUTORIAL.md](docs/TUTORIAL.md). The short versi
 
 ## Credits
 
-Widgets designed and directed by **af** ([aaronfulkerson.com](https://aaronfulkerson.com)), built with Claude. The color palette is af's, from his blog.
+Skills and widgets designed and directed by **af** ([aaronfulkerson.com](https://aaronfulkerson.com)), built with Claude. The color palette is af's, from his blog.
 
 ## Layout
 
 ```
+skills/<name>/SKILL.md        the skill
+skills/<name>/bin/            its tools, when it has any
 widgets/<name>/widget.js      the widget
 widgets/<name>/widget.json    its manifest
 widgets/<name>/preview/       pictures of each size
