@@ -35,16 +35,16 @@ OUTPUT:
   "send it to them" -> a shareable version, shown to the user first, sent only on their yes.
 
 KEY IDEA:
-  A Wrapped is a roast that turns into a toast. The laughs earn the right to say the
-  true thing; the true thing is why they asked.
+  A Wrapped roasts the user and celebrates the friend. Most jokes land on the reader; the
+  friend gets one or two gentle ones and a lot of credit. The laughs earn the true thing.
 -->
 
-# wrapped — One Relationship's Year, Roasted and Then Toasted
+# wrapped — Roast Yourself, Celebrate Your Friend
 
 **WHY:** Friendships live in a phone that nobody scrolls back through. A Wrapped makes one year of one friendship visible in two minutes: what it was, what was funny about it, who showed up, and what it is owed next year.
 **WHO:** The user, about one person at a time. They are the reader, and the jokes land on them at least as hard as on the friend.
 **HOW:** `bin/wrapped-stats` counts; you read the transcript and write; `bin/wrapped-send` texts it. Numbers are never typed from memory.
-**WHAT:** Eight cards, in order: Cold open, The numbers, The calendar, Your genres, Signature moves, Awards, The turn, Next year.
+**WHAT:** Eight cards, in order: Cold open, The numbers, The calendar, Your genres, Signature moves, Awards, The turn, Next year. Fun for six cards, sentimental for two.
 
 ---
 
@@ -89,10 +89,10 @@ Each card is one iMessage: plain text, no markdown, 500 characters or fewer, a l
 | 2 | **The numbers** | Total, the split, against last year, active days out of days so far, share of the all-time total | Deadpan stat |
 | 3 | **The calendar** | Twelve-month bar chart, the biggest day, the longest silence | The binge and the drought |
 | 4 | **Your genres** | What you two actually talk about, as three to five invented genre names with a count or a quote each | Mock-serious taxonomy |
-| 5 | **Signature moves** | One tic each, with its count and a verbatim example | Affectionate |
-| 6 | **Awards** | Three to five mock awards. Each names a winner and cites its number or quote. The user wins at least one they would rather not | Roast |
-| 7 | **The turn** | The receipts. Jokes stop here | Plain and warm |
-| 8 | **Next year** | One dare drawn from the gap, and a text they could send today | Direct |
+| 5 | **Signature moves** | the user's tic, roasted, with its count and an example. The friend's signature: the thing they reliably do, admired, or teased once and lightly | Roast, then affection |
+| 6 | **Awards** | **Roasts:** three to five mock awards, nearly all won by the user; the friend may win one, gently. **Honors:** two or three real ones for the friend, each naming something they did | Roast, then tribute |
+| 7 | **The turn** | The receipts, then one line that says what they add up to. Jokes stop here | Warm and sentimental |
+| 8 | **Next year** | One dare drawn from the gap, and a text they could send today | Direct and warm |
 
 Card 3's chart has to survive a phone's proportional font: one row per month, the bar first-aligned after a three-letter month, at most 12 blocks wide, the count after it, a silent month shown as a dot:
 
@@ -140,10 +140,10 @@ Report what the envelope says: `sent`, and `verified` (true only when Messages' 
 ### Funny
 
 1. **No receipt, no joke.** Every joke stands on a number from the tool or a verbatim quote with its date. If you cannot cite it, cut it.
-2. **Roast the pattern, never the person.** Fair game: habits, timing, volume, tics, taste in podcasts, what they double-text about. Off limits: looks, intelligence, family, money, health, faith.
-3. **The user takes the first hit and the hardest one.** They are the reader and it is their phone. A Wrapped that only teases the friend reads as mean.
+2. **Mostly roast the user. Celebrate the friend, and tease them a little.** About four jokes in five land on the user: they is the reader and it is their phone. The friend gets one or two light ones in the whole Wrapped, about a habit they would laugh at themselves, never the last joke on a card and never back to back. The test for each: would the user say it to their face, and would they grin? Everything else about the friend is credit.
+3. **Roast the pattern, never the person.** Fair game: their habits, timing, volume, tics, non-answers and late replies. Off limits, even for a self-roast: looks, intelligence, family, money, health, faith.
 4. **Specific beats general.** "31 messages before 7 AM about sourdough starter" is funny. "You two text a lot in the morning" is a stat.
-5. **One device per card:** the deadpan stat, the over-precise number, the invented genre, the mock award, understatement. Don't stack them.
+5. **One device per card:** the deadpan stat, the over-precise number, the invented genre, the mock award, understatement. Don't stack them. The two that pay best: **line up the timestamps** ("4:54 PM: 'I'll listen to it.' 4:56 PM: 'This is nonsense.'") and **show what it achieved** (26 minutes of arguing, and the reply was "I'll start listening").
 6. **Plant one callback.** Something small from cards 2 to 5 comes back in card 7 or 8, where it means something. This is the one piece of structure that makes the turn land.
 7. **Write dry and exact.** No Spotify-brand parody voice, no "slay," no emoji confetti, no exclamation marks of your own.
 
@@ -157,8 +157,8 @@ Report what the envelope says: `sent`, and `verified` (true only when Messages' 
 ### Tender
 
 12. **The turn comes after the laughs, never before.** Defenses down first.
-13. **Card 7 has no jokes.** Three to six sentences. Lead with what the friend did, with dates. Then one sentence on what the user did. End on one plain line. No lesson, no "what this shows is."
-14. **Card 8 is one thing, not a list.** A dare they can do this week, sized to the gap: a date for the dinner, a call in the silent month. Then the draft text, two sentences at most, in the user's own voice (match how they text in the transcript), marked as a draft.
+13. **Card 7 has no jokes, and it is allowed to be sentimental.** Three to six sentences. Lead with what the friend did, with dates, then one sentence on what the user did. End on one warm, plain line that says what the receipts add up to ("Seven years in, she still texts first."). That line is a claim about what they did, never about what they felt. No lesson.
+14. **Card 8 is one thing, not a list.** A dare they can do this week, sized to the gap: a date for the dinner, a call in the silent month. Then the draft text, two sentences at most, in the user's own voice (match how they text in the transcript), marked as a draft. The draft carries one line of plain thanks or affection next to the dare; a dare with no warmth reads as homework.
 
 ### Private
 
@@ -173,7 +173,7 @@ Report what the envelope says: `sent`, and `verified` (true only when Messages' 
 
 - **Thin year (under 30 messages):** three cards only: The numbers, one moment, The turn. The turn is probably about the silence. Say it kindly and keep card 8's draft text.
 - **Empty year:** no cards. Say there was nothing in `<year>`, give the last contact date from `all_time`, and offer the reach-out draft.
-- **"Send it to them" / "make it shareable":** a second deck for the friend. Half the length; cut the gap, card 8, anything the user would not say to their face, and every quote of the friend that the friend might not want read back. Keep the genres, one award each, and the turn. Send it to the user's phone first as a preview; send to the friend only on their yes (rule 17).
+- **"Send it to them" / "make it shareable":** a second deck for the friend, addressed to them. Shorter; keep the self-roasts, the honors and the turn, and cut card 8, pay or work detail, and any quote of the friend they might not want read back. The gap may stay only as a roast of the user ("you started 16 of 23; they noticed"). Send it to the user's phone first as a preview; send to the friend only on their yes (rule 17).
 - **"Save it":** write `<first-last>-<year>.md` where the user keeps notes, with frontmatter (`type: wrapped`, `person`, `year`, `created`, `as_of`), the cards, and a last line naming the tool and the as-of date.
 
 ## What a good one looks like
@@ -182,13 +182,13 @@ An invented friend, Dana, to show the shape:
 
 > **Cold open.** Half of your 2026 with Dana happened on two days. Both were arguments about sourdough.
 >
-> **Awards.** *The 7 AM Filibuster* goes to you, for 31 messages before breakfast on Feb 4. *Most Patient Person in California* goes to Dana, who answered all 31.
+> **Awards.** Roasts: *The 7 AM Filibuster* goes to you, for 31 messages before breakfast on Feb 4. *Most Thorough Review* goes to you: she asked for notes on five photos and got "Looks great." Honors: *Most Patient Person in California* goes to Dana, who answered all 31.
 >
 > **The turn.** On Sep 12 you told her the offer came through. She wrote "About time." inside a minute, then asked who you had told, then kept it to herself. In May she asked what you can't eat before she cooked for you. You sent "Happy Birthday!!!" at 10:09 PM, which counts. She opened 19 of your 26 conversations this year.
 >
 > **Next year.** She invited you to dinner on Oct 3 and it still has no date. Give it one.
 
-Notice: every joke carries a number, "19 of 26" was a deadpan stat in card 2 and comes back in the turn as the point, nobody's feelings are narrated, and the dare is one thing.
+Notice: the jokes are on the reader and Dana comes out of it well, every joke carries a number, "19 of 26" was a deadpan stat in card 2 and comes back in the turn as the point, nobody's feelings are narrated, and the dare is one thing.
 
 ## Anti-patterns
 
@@ -197,6 +197,7 @@ Notice: every joke carries a number, "19 of 26" was a deadpan stat in card 2 and
 | The stats report | Numbers with adjectives; no joke could be removed because none was made |
 | The greeting card | "A friendship that grows stronger every year"; no date, no quote |
 | The roast that forgot to turn | Card 7 still has a punchline |
+| The roast aimed at the friend | More than two jokes on the friend, or one they would wince at |
 | The invented feeling | "He was clearly hurt"; nothing he wrote says so |
 | The lecture | Card 8 has three bullets and the word "should" |
 | The made-up bit | A funny detail that is not in the transcript |
