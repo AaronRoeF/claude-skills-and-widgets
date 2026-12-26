@@ -81,7 +81,15 @@ Make four short lists. A Wrapped written without them comes out as a stats repor
 
 ### 4. Write the eight cards, one text each
 
-Each card is one iMessage: plain text, no markdown, 500 characters or fewer, a label on its first line (`WRAPPED 2026 · You + Dana`, then `2/8 THE NUMBERS`). If `WRAPPED_PREFIX` is set, the tool starts every text with it.
+Each card is one to three short texts, **one bit per text**. A text is two to four short lines and 250 characters at most: the setup, a blank line, the punchline. Plain text, no markdown, and no section labels after the title text: the order carries the structure. A phone shows about three of these to a screen, so each one has to be worth its own bubble.
+
+```
+Aug 25, 8:01 PM. He told you "those anaconda are perfect".
+
+For four minutes you lived in a house with snakes.
+```
+
+A wall of quotes with dates is a transcript, and nobody laughs at a transcript. The stat or the quote is the setup. The punchline is yours.
 
 | # | Card | What it holds | Register |
 |---|---|---|---|
@@ -105,12 +113,12 @@ Apr · 0
 
 ### 5. Pick the GIFs
 
-Two to four per Wrapped, each placed right after the card it reacts to. A GIF is a punchline's echo, so it follows a joke and never explains one.
+Six to ten per Wrapped: one after most bits, each about the specific thing in the text right before it. A snake after the anaconda text, a blackboard after the lecture he gave, "I already did it" after the job he was early to. The same applause GIF after every section is decoration. A GIF is a punchline's echo, so it follows a joke and never explains one.
 
 - **Find them on Tenor:** `curl -s -A "Mozilla/5.0" "https://tenor.com/search/<two-or-three-words>-gifs"` and take a `https://media.tenor.com/…gif` URL whose file name says what it shows (`mic-drop-…`, `slow-clap-…`).
 - **Search terms are generic reactions or objects** ("slow clap", "tumbleweed", "podcast microphone", "mic drop"). Never a person's name, a place, a company, or anything private from the messages: the search goes to an outside service.
 - **Look before you send.** Download the candidate to a scratch folder and view a frame. Skip anything with a public figure in politics, anything crude, and anything that mocks a group.
-- **None on or after card 7.** The turn and the dare stand without decoration. One warm GIF may close the whole run after card 8 if the year earned it; when unsure, leave it out.
+- **In the turn, only a GIF that is theirs.** A show they watched together, a thing one of them loves, or something plainly warm. Never a joke GIF on the tender texts.
 - **Match the register:** dry and a little absurd. A tumbleweed after the silence stat beats a celebrity screaming.
 
 ### 6. Self-check
@@ -139,7 +147,7 @@ Report what the envelope says: `sent`, and `verified` (true only when Messages' 
 
 ### Funny
 
-1. **No receipt, no joke.** Every joke stands on a number from the tool or a verbatim quote with its date. If you cannot cite it, cut it.
+1. **No receipt, no joke. And a receipt alone is not a joke.** Every joke starts from a number from the tool or something that was really said. Then you write the punchline: what it says about the person ("He asked 379 questions this year. That's not parenting. That's a deposition."). At most one short quote per text; paraphrase the rest. A punchline may exaggerate when it is plainly a joke. It may never invent an event.
 2. **Mostly roast the user. Celebrate the friend, and tease them a little.** About four jokes in five land on the user: they is the reader and it is their phone. The friend gets one or two light ones in the whole Wrapped, about a habit they would laugh at themselves, never the last joke on a card and never back to back. The test for each: would the user say it to their face, and would they grin? Everything else about the friend is credit.
 3. **Roast the pattern, never the person.** Fair game: their habits, timing, volume, tics, non-answers and late replies. Off limits, even for a self-roast: looks, intelligence, family, money, health, faith.
 4. **Specific beats general.** "31 messages before 7 AM about sourdough starter" is funny. "You two text a lot in the morning" is a stat.
@@ -201,7 +209,8 @@ Notice: the jokes are on the reader and Dana comes out of it well, every joke ca
 | The invented feeling | "He was clearly hurt"; nothing he wrote says so |
 | The lecture | Card 8 has three bullets and the word "should" |
 | The made-up bit | A funny detail that is not in the transcript |
-| GIF soup | A GIF after every card, or one on the turn |
+| The transcript | Quotes and dates, no punchline; a text you could not read aloud for a laugh |
+| Stock GIFs | The same reaction GIF after every section; a GIF that would fit anyone's Wrapped |
 
 ## MCP dependencies
 

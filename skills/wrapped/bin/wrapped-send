@@ -7,7 +7,7 @@
 
 DECK.json: {"messages": [{"text": "…"}, {"gif": "https://media.tenor.com/…gif"}, …]}. A gif is a
 Tenor or Giphy media URL, or a local .gif path. Everything is checked before anything is sent, so
-a bad deck sends nothing: at most 20 messages and 5 GIFs, a text at most 900 characters, a GIF a
+a bad deck sends nothing: at most 30 messages and 12 GIFs, a text at most 900 characters, a GIF a
 real GIF of at most 8 MB from an allowed host.
 
 Rules the tool holds, so the skill cannot forget them:
@@ -30,7 +30,7 @@ Standard library only.
 """
 import argparse, json, os, re, shutil, sqlite3, subprocess, sys, time, urllib.request
 
-MAX_MESSAGES, MAX_GIFS, MAX_TEXT, MAX_GIF_BYTES = 20, 5, 900, 8 * 1024 * 1024
+MAX_MESSAGES, MAX_GIFS, MAX_TEXT, MAX_GIF_BYTES = 30, 12, 900, 8 * 1024 * 1024
 GIF_HOST = re.compile(r"https://(?:media\d*\.tenor\.com|c\.tenor\.com|media\d*\.giphy\.com|i\.giphy\.com)/[\w./-]+\.gif\Z")
 SEND_TEXT = 'on run argv\n tell application "Messages" to send (item 2 of argv) to buddy (item 1 of argv)\nend run'
 SEND_FILE = ('on run argv\n set f to (POSIX file (item 2 of argv)) as alias\n'
