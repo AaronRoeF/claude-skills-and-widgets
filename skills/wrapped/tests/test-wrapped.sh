@@ -33,7 +33,8 @@ def rel(sent, recv, first, last):
 if a[0] == "relationship":
     out = rel(6, 5, ts(1,5,9), ts(9,9,7,5)) if year == 2026 else rel(10, 12, 1, 2) if year == 2025 else rel(100, 120, calendar.timegm((2020,1,1,0,0,0)), ts(9,9,7,5))
 else:
-    out = {"ok": True, "person": {"name": "Dana Reyes"}, "data": {"in_window": len(msgs), "items":
+    import os
+    out = {"ok": True, "person": {"name": "Dana Reyes"}, "sources": {"texts": {"path": os.environ.get("FAKE_REPLICA", "")}}, "data": {"in_window": len(msgs), "items":
            [{"channel": "texts", "direction": d, "date": t, "text": x, "handle": "+15550100", "edited": False} for t, d, x in msgs]}}
 print(json.dumps(out))
 PY
@@ -60,6 +61,9 @@ grep -q '^## session 1 · Mon 2026-01-05 · 6 messages$' "$T/t.txt" && grep -q '
 [ "$(stat -f %Lp "$T/t.txt" 2>/dev/null || stat -c %a "$T/t.txt")" = "600" ] && ok || bad "the transcript is readable by its owner only"
 EXO_MESH_BIN="$T/mesh" "$W" "Nobody Atall" > "$T/nf.json"; [ $? -eq 3 ] && grep -q NOTFOUND "$T/nf.json" && ok || bad "NOTFOUND passes through as exit 3"
 EXO_MESH_BIN="$T/mesh" "$W" "Dana Reyes" --year 1999 >/dev/null; [ $? -eq 2 ] && ok || bad "a year out of range is usage"
+touch -t 202606150900 "$T/replica.db"
+FAKE_REPLICA="$T/replica.db" EXO_MESH_BIN="$T/mesh" WRAPPED_NOW="$NOW" "$W" "Dana Reyes" --year 2026 --transcript-out "$T/t2.txt" > "$J"
+[ "$(q 'x["as_of"], x["year_complete"], x["days_in_window"], "replica" in x["caveats"][0]')" = "('2026-06-15', False, 166, True)" ] && ok || bad "a stale replica ends the window where it stopped: $(q 'x["as_of"], x["days_in_window"], x["caveats"]')"
 
 # ── the sender: a fake osascript that records (handle, payload) ─────────────────────────────
 cat > "$T/osa" <<'SH2'

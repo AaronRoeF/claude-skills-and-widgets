@@ -190,7 +190,12 @@ def main():
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "person"
     tpath = a.transcript_out or os.path.join(os.environ.get("WRAPPED_OUT") or os.path.expanduser("~/.cache/wrapped"), "%s-%d.txt" % (slug, year))
     tlines = write_transcript(tpath, sess, name, year) if items else 0
-    year_over = local(now) > datetime.datetime(year, 12, 31, 23, 59, 59)
+    # a replica that stopped syncing ends the window where it stopped: count to there and say so
+    tsrc, stale = ((conv.get("sources") or {}).get("texts") or {}).get("path"), None
+    if tsrc and os.path.exists(tsrc):
+        seen = os.path.getmtime(tsrc)
+        if seen < now - 3 * 86400 and local(seen).year == year: stale, now = seen, seen
+    year_over = not stale and local(now) > datetime.datetime(year, 12, 31, 23, 59, 59)
     first_ever = ea.get("first_contact")
     # some replicas hold no sent messages for old years (a device sync artifact): a zero is not silence
     artifact = tot["sent"] == 0 and tot["received"] >= 20
@@ -225,7 +230,8 @@ def main():
         "signature_words": {"me": sig_a, "them": sig_t}, "shared_words": shared,
         "moments": moments[:60],
         "first_message": clip(items[0]) if items else None, "last_message": clip(items[-1]) if items else None,
-        "caveats": ([] if year_over else ["the year is not over: figures run through %s" % day(now)])
+        "caveats": (["the text replica was last updated %s: nothing after that day is counted" % day(stale)] if stale
+                    else [] if year_over else ["the year is not over: figures run through %s" % day(now)])
                    + (["the replica holds none of your sent messages for this period (likely a sync artifact); "
                        "do not read the 0 as silence"] if artifact else [])
                    + (["conversation was truncated: %d of %d items" % (len(items), conv["data"].get("in_window", len(items)))]
