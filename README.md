@@ -18,7 +18,7 @@ A connector gives Claude tools for a place it could not reach before. You run it
 | Connector | What it does | Needs |
 | --- | --- | --- |
 | [Things Relay](connectors/things-relay) | Read and edit your Things to-dos from Claude on your phone or the web. The official cloud connector can only add; this one passes Claude through to the full tool inside Things for Mac, behind your own token | A Mac that stays on with Things 3.26 or later, Python 3.9 or later, a public HTTPS address such as Tailscale Funnel |
-| [Vault Relay](connectors/vault-relay) | Search and read your own notes from Claude on your phone or the web. Read-only, and the folders you block do not exist as far as Claude can tell | A computer that stays on, Python 3.9 or later, a public HTTPS address such as Tailscale Funnel |
+| [Vault Relay for Obsidian](connectors/vault-relay) | Search and read your Obsidian vault from Claude on your phone or the web. Read-only, and the folders you block do not exist as far as Claude can tell | A computer that stays on with your Obsidian vault, Python 3.9 or later, a public HTTPS address such as Tailscale Funnel |
 
 Both relays follow one design: [one narrow public door to private tools](docs/private-relay.svg). Each has a `SPEC.md` that ties every requirement to a test.
 

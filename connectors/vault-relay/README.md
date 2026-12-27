@@ -1,18 +1,20 @@
-# Vault Relay
+# Vault Relay for Obsidian
 
-Ask Claude about your own notes from your phone or the web. Your notes stay on your computer, and the folders you call private stay out of reach.
+Ask Claude about your Obsidian vault from your phone or the web. Your notes stay on your computer, and the folders you call private stay out of reach.
 
 ## Why it exists
 
-If you keep notes as plain files, in Obsidian or any folder of Markdown, Claude Code on that computer can read them. Claude on your phone cannot. The usual fixes are to copy the notes into a service or to hand over the whole disk.
+An Obsidian vault is a folder of Markdown files on your computer. Claude Code on that computer can read it. Claude on your phone cannot. The usual fixes are to copy the notes into a service or to hand over the whole disk.
 
-Vault Relay is a smaller door. It runs on your computer and offers four things: search the notes, read one, list a folder, and see what changed lately. It cannot write, move or delete, because it has no tool that does.
+Vault Relay is a smaller door. It runs on your computer and offers four things: search the vault, read a note, list a folder, and see what changed lately. It cannot write, move or delete, because it has no tool that does.
+
+It reads the vault's files directly, so Obsidian doesn't have to be open and no plugin is needed. Any other folder of Markdown works too. It is not made or endorsed by Obsidian.
 
 ![Claude reaches a relay on your computer through one HTTPS address. The relay checks the path, the web origin, the key and an allow-list before anything private is touched.](../../docs/private-relay.svg)
 
 ## Before you start
 
-- A computer that stays on, with your notes in one folder.
+- A computer that stays on, with your Obsidian vault on it.
 - Python 3.9 or later.
 - A way to give it a public HTTPS address, such as Tailscale Funnel or a Cloudflare tunnel.
 - A Claude plan that allows custom connectors.
@@ -32,13 +34,13 @@ That makes a long random key and prints where it is kept. It never prints the ke
 ### 2. Say what to share and what to keep private
 
 ```sh
-echo "~/Documents/Notes" > ~/.config/vault-relay/vault
+echo "~/Documents/My Vault" > ~/.config/vault-relay/vault
 printf 'Journal\nHealth\nWork/Clients\n' > ~/.config/vault-relay/blocked.txt
 ```
 
-Each line of `blocked.txt` is a folder inside your vault. Everything under it disappears from search, lists and reads. The relay will not start without this file. An empty one shares everything, so that sharing everything is something you decided.
+The first line is the path to your Obsidian vault, the folder that holds `.obsidian`. Each line of `blocked.txt` is a folder inside it. Everything under it disappears from search, lists and reads. The relay will not start without this file. An empty one shares everything, so that sharing everything is something you decided.
 
-Folders that start with a dot, and files named like credentials, are never served.
+Folders that start with a dot, including Obsidian's own `.obsidian` settings, and files named like credentials are never served.
 
 ### 3. Start it and check the lock
 
@@ -66,7 +68,7 @@ Your connector address is then `https://your-mac.your-tailnet.ts.net/vault/mcp`.
 2. Paste the address, ending in `/mcp`.
 3. Under **Sign-in method**, choose **API key**, and under **Send as**, choose **Authorization: Bearer**.
 4. Paste the key. On a Mac, `tr -d '\n' < ~/.config/vault-relay/token | pbcopy` puts it on your clipboard.
-5. In a new chat, ask: "Search my notes for the garden plan."
+5. In a new chat, ask: "Search my Obsidian vault for the garden plan."
 
 Then try to read something you blocked. Claude should say there is no such note.
 
@@ -90,7 +92,7 @@ On a Mac, save this as `~/Library/LaunchAgents/com.example.vault-relay.plist` wi
 </dict></plist>
 ```
 
-If your notes live in iCloud Drive, Documents or the Desktop, macOS may stop a background program from reading them until you allow it under Privacy & Security.
+If your vault lives in iCloud Drive, Documents or the Desktop, macOS may stop a background program from reading them until you allow it under Privacy & Security.
 
 ## Safety, plainly
 

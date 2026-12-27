@@ -1,4 +1,4 @@
-# Vault Relay: specification
+# Vault Relay for Obsidian: specification
 
 This file says what the Vault Relay must do. The code follows it, and every requirement names the one test that proves it. `python3 connectors/check_specs.py` fails if a requirement has no test, a test has no requirement, or a name is wrong.
 
@@ -6,7 +6,7 @@ This file says what the Vault Relay must do. The code follows it, and every requ
 
 ## Purpose
 
-Let Claude read one folder of notes on your computer from any device, without copying the notes to a service, without giving Claude a way to change them, and without exposing the folders you call private.
+Let Claude read an Obsidian vault on your computer (a folder of Markdown files) from any device, without copying the notes to a service, without giving Claude a way to change them, and without exposing the folders you call private.
 
 ## Design decisions
 
