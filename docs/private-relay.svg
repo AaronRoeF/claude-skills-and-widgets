@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t d" font-family="ui-sans-serif, -apple-system, Helvetica, Arial, sans-serif">
+<title id="t">One narrow public door to private tools</title>
+<desc id="d">Claude on a phone, on the web or on another computer calls one HTTPS address. A tunnel carries the call to a relay that listens only on your own computer. The relay checks the path, the web origin, the key and the allow-list, in that order. Then Things Relay calls the tool inside Things for Mac, and Vault Relay reads the notes that are not blocked.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6b63"/></marker></defs>
+<rect width="960" height="560" fill="#faf7f0"/>
+<text x="32" y="42" font-size="22" font-weight="700" fill="#1f2d27">One narrow public door to private tools</text>
+<text x="32" y="66" font-size="14" fill="#5b6b63">The private thing never moves. Only the answer to an allowed question leaves.</text>
+<g stroke="#5b6b63" stroke-width="1.5" fill="#fff"><rect x="32" y="200" width="168" height="120" rx="8"/><rect x="250" y="200" width="150" height="120" rx="8"/></g>
+<text x="116" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2d27">Claude</text>
+<text x="116" y="256" text-anchor="middle" font-size="13" fill="#1f2d27">phone, web, or</text><text x="116" y="274" text-anchor="middle" font-size="13" fill="#1f2d27">another computer</text><text x="116" y="300" text-anchor="middle" font-size="12" fill="#5b6b63">holds the key</text>
+<text x="325" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2d27">Tunnel</text>
+<text x="325" y="256" text-anchor="middle" font-size="13" fill="#1f2d27">one HTTPS</text><text x="325" y="274" text-anchor="middle" font-size="13" fill="#1f2d27">address</text><text x="325" y="300" text-anchor="middle" font-size="12" fill="#5b6b63">such as Funnel</text>
+<rect x="440" y="92" width="488" height="420" rx="12" fill="#eef3ea" stroke="#3f6b4c" stroke-width="2"/>
+<text x="460" y="120" font-size="15" font-weight="700" fill="#2f5139">Your computer</text>
+<rect x="460" y="140" width="212" height="300" rx="8" fill="#fff" stroke="#3f6b4c" stroke-width="1.5"/>
+<text x="566" y="166" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2d27">Relay</text><text x="566" y="185" text-anchor="middle" font-size="12" fill="#5b6b63">listens on 127.0.0.1 only</text>
+<g fill="#f6e3d3" stroke="#a4552f"><rect x="478" y="202" width="176" height="46" rx="6"/><rect x="478" y="258" width="176" height="46" rx="6"/><rect x="478" y="314" width="176" height="46" rx="6"/><rect x="478" y="370" width="176" height="46" rx="6"/></g>
+<g font-size="13" font-weight="700" fill="#1f2d27"><text x="490" y="222">1. Right path?</text><text x="490" y="278">2. Allowed web page?</text><text x="490" y="334">3. Right key?</text><text x="490" y="390">4. On the allow-list?</text></g>
+<g font-size="12" fill="#8a3f1d"><text x="490" y="239">no: 404</text><text x="490" y="295">no: 403</text><text x="490" y="351">no: 401</text><text x="490" y="407">no: refused, unexplained</text></g>
+<g fill="#fff" stroke="#3f6b4c" stroke-width="1.5"><rect x="724" y="160" width="184" height="112" rx="8"/><rect x="724" y="308" width="184" height="112" rx="8"/></g>
+<text x="816" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2d27">Things Relay</text><text x="816" y="209" text-anchor="middle" font-size="13" fill="#1f2d27">calls the official tool</text><text x="816" y="227" text-anchor="middle" font-size="13" fill="#1f2d27">inside Things for Mac</text><text x="816" y="254" text-anchor="middle" font-size="12" fill="#5b6b63">read and edit, no delete</text>
+<text x="816" y="334" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2d27">Vault Relay</text><text x="816" y="357" text-anchor="middle" font-size="13" fill="#1f2d27">reads your notes, minus</text><text x="816" y="375" text-anchor="middle" font-size="13" fill="#1f2d27">the folders you block</text><text x="816" y="402" text-anchor="middle" font-size="12" fill="#5b6b63">read only</text>
+<g stroke="#5b6b63" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M200 260H248"/><path d="M400 260H458"/><path d="M672 290H698V216H722"/><path d="M672 290H698V364H722"/></g>
+<text x="460" y="468" font-size="13" fill="#2f5139">Each relay is its own program with its own key.</text><text x="460" y="488" font-size="13" fill="#2f5139">A lost key opens one door, not both.</text>
+<text x="32" y="368" font-size="13" fill="#5b6b63">The tunnel adds encryption and a name.</text><text x="32" y="388" font-size="13" fill="#5b6b63">It makes no decisions about who gets in.</text>
+</svg>

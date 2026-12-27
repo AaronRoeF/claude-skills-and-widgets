@@ -18,6 +18,9 @@ A connector gives Claude tools for a place it could not reach before. You run it
 | Connector | What it does | Needs |
 | --- | --- | --- |
 | [Things Relay](connectors/things-relay) | Read and edit your Things to-dos from Claude on your phone or the web. The official cloud connector can only add; this one passes Claude through to the full tool inside Things for Mac, behind your own token | A Mac that stays on with Things 3.26 or later, Python 3.9 or later, a public HTTPS address such as Tailscale Funnel |
+| [Vault Relay](connectors/vault-relay) | Search and read your own notes from Claude on your phone or the web. Read-only, and the folders you block do not exist as far as Claude can tell | A computer that stays on, Python 3.9 or later, a public HTTPS address such as Tailscale Funnel |
+
+Both relays follow one design: [one narrow public door to private tools](docs/private-relay.svg). Each has a `SPEC.md` that ties every requirement to a test.
 
 ## Widgets
 
@@ -51,7 +54,8 @@ Skills, connectors and widgets designed and directed by **af** ([aaronfulkerson.
 ```
 skills/<name>/SKILL.md        the skill
 skills/<name>/bin/            its tools, when it has any
-connectors/<name>/            a connector: one program, its tests, its README
+connectors/<name>/            a connector: one program, its spec, its tests, its README
+connectors/check_specs.py     checks that every requirement has a test
 widgets/<name>/widget.js      the widget
 widgets/<name>/widget.json    its manifest
 widgets/<name>/preview/       pictures of each size

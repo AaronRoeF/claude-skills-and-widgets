@@ -13,6 +13,8 @@ So on your phone, Claude can add "buy milk" and nothing else. It cannot tell you
 
 Things Relay closes that gap. It runs on your Mac, starts Cultured Code's own tool, and offers the same tools at a web address that only your token opens. You add that address to Claude once as a custom connector. After that, Claude on any device can work your real lists.
 
+![Claude reaches a relay on your computer through one HTTPS address. The relay checks the path, the web origin, the key and an allow-list before anything private is touched.](../../docs/private-relay.svg)
+
 ## What you get
 
 | From Claude, anywhere | Cloud connector | Things Relay |
@@ -154,10 +156,13 @@ This puts a door to your to-dos on the internet. Know what guards it.
 - Each call is one request and one answer. There is no streaming.
 - It is tested with Things 3.26 on macOS. Cultured Code's feature is in beta.
 
-## Tests
+## Specification and tests
+
+[SPEC.md](SPEC.md) lists every requirement beside the one test that proves it.
 
 ```sh
 python3 test_relay.py
+python3 ../check_specs.py
 ```
 
 The tests run against a stand-in for Things' tool. They need no Things, no network, and they never touch real to-dos.
