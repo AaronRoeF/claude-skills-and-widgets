@@ -9,6 +9,7 @@ A skill is a folder of instructions, and sometimes small tools, that Claude load
 | Skill | What it does | Needs |
 | --- | --- | --- |
 | [Wrapped](skills/wrapped) | A year in review for one relationship, from your own texts and mail. `wrap nice` (the default) shows the person how much you love, admire and respect them, with a couple of jokes; `wrap mean` is a roast. Texted with GIFs | A Mac, Messages, [exo-mesh](https://github.com/AaronRoeF/exo-mesh) |
+| [LANTERN Meditation](skills/lantern-meditation) | A guided breathing meditation built on your own daily affirmations and one wisdom story, taught in seven moves so it lands. One move per turn; say "let's begin" to start | Nothing extra. Works in typed chat, designed for voice |
 
 ## Widgets
 
