@@ -1,6 +1,6 @@
 # Claude Skills and Widgets
 
-Things built with Claude that you can copy: skills that teach Claude a job, and Home Screen and Lock Screen widgets for iPhone and iPad.
+Things built with Claude that you can copy: skills that teach Claude a job, connectors that give Claude a new place to work, and Home Screen and Lock Screen widgets for iPhone and iPad.
 
 ## Skills
 
@@ -10,6 +10,14 @@ A skill is a folder of instructions, and sometimes small tools, that Claude load
 | --- | --- | --- |
 | [Wrapped](skills/wrapped) | A year in review for one relationship, from your own texts and mail. `wrap nice` (the default) shows the person how much you love, admire and respect them, with a couple of jokes; `wrap mean` is a roast. Texted with GIFs | A Mac, Messages, [exo-mesh](https://github.com/AaronRoeF/exo-mesh) |
 | [LANTERN Meditation](skills/lantern-meditation) | A guided breathing meditation built on your own daily affirmations and one wisdom story, taught in seven moves so it lands. One move per turn; say "let's begin" to start | Nothing extra. Works in typed chat, designed for voice |
+
+## Connectors
+
+A connector gives Claude tools for a place it could not reach before. You run it, then add its address to Claude once.
+
+| Connector | What it does | Needs |
+| --- | --- | --- |
+| [Things Relay](connectors/things-relay) | Read and edit your Things to-dos from Claude on your phone or the web. The official cloud connector can only add; this one passes Claude through to the full tool inside Things for Mac, behind your own token | A Mac that stays on with Things 3.26 or later, Python 3.9 or later, a public HTTPS address such as Tailscale Funnel |
 
 ## Widgets
 
@@ -36,13 +44,14 @@ The full walkthrough is in [docs/TUTORIAL.md](docs/TUTORIAL.md). The short versi
 
 ## Credits
 
-Skills and widgets designed and directed by **af** ([aaronfulkerson.com](https://aaronfulkerson.com)), built with Claude. The color palette is af's, from his blog.
+Skills, connectors and widgets designed and directed by **af** ([aaronfulkerson.com](https://aaronfulkerson.com)), built with Claude. The color palette is af's, from his blog.
 
 ## Layout
 
 ```
 skills/<name>/SKILL.md        the skill
 skills/<name>/bin/            its tools, when it has any
+connectors/<name>/            a connector: one program, its tests, its README
 widgets/<name>/widget.js      the widget
 widgets/<name>/widget.json    its manifest
 widgets/<name>/preview/       pictures of each size
