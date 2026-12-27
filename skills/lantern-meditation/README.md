@@ -36,6 +36,8 @@ An invented opening, to show the shape:
 >
 > Stay with that for a few breaths. Say "next" when you're ready.
 
+For the whole thing, read [five full example sessions](EXAMPLES.md): a Zen story for the meeting you keep replaying, a parable for someone else's good news, a Hasidic legend for the feeling that life starts somewhere else, a Han Chinese story for news you have already decided is bad, and a Stoic one for something that was taken from you.
+
 ## What makes it stick
 
 - **Your words, untouched.** It uses your affirmations exactly as you say them. If you have none, it offers three plain ones.
