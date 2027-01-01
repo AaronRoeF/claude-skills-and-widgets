@@ -1,5 +1,5 @@
 {
- "skill": "f578aba9.614b1962",
+ "skill": "97be1c24.7fae29b0",
  "harness": "1.1",
  "name": "Daily Principle",
  "prompt": "A daily affirmation widget using a list of 42 principles I live by and a stock library of inspiring, motivating, wise quotes from others, each cited with its author's name. One principle a day, changing at local midnight, in a shuffled order with no repeats until every one has been shown. A Next button shows another when today's doesn't land. A heart button saves a favorite; favorites come back about twice as often. A copy button opens a small page where the line can be copied to the clipboard. Large size only: under the principle, one short, concrete question for practicing it today, generated once a day, no slogans or cheerleading. Show my principles exactly as written, with no quote marks, no heading and no name; long ones can shrink in small, never cut off.",
