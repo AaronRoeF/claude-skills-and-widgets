@@ -1,1 +1,33 @@
-{"skill": "1599dc8e.f3b9d3bb", "harness": "1.1", "name": "Daily Principle", "prompt": "A daily affirmation widget using my own 42 life principles and a stock library of inspiring, motivating, wise quotes from others, each cited with its author's name. One principle a day, changing at local midnight, in a shuffled order with no repeats until every one has been shown. A Next button shows another when today's doesn't land. A heart button saves a favorite; favorites come back about twice as often. Large size only: under the principle, one short, concrete question for practicing it today, generated once a day, no slogans or cheerleading. Show my principles exactly as written, with no quote marks, no attribution and no heading; long ones can shrink in small, never cut off.", "look": {"level": 3, "style": "Margin rule", "idea": "Today's principle, in large plain words", "hero": "The principle's words, bold, beside a thin margin rule", "archetype": "headline", "palette": "ivory ground, slate ink, gray second ink, green for favorites, blue for Next; slate ground with ivory ink in dark mode", "type": "default, words bold"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "asked", "words": "changing at local midnight", "every": 1440}, {"kind": "poll", "origin": "asked", "words": "generated once a day", "minutes": 60}]}
+{
+ "skill": "f578aba9.614b1962",
+ "harness": "1.1",
+ "name": "Daily Principle",
+ "prompt": "A daily affirmation widget using my own 42 life principles and a stock library of inspiring, motivating, wise quotes from others, each cited with its author's name. One principle a day, changing at local midnight, in a shuffled order with no repeats until every one has been shown. A Next button shows another when today's doesn't land. A heart button saves a favorite; favorites come back about twice as often. A copy button opens a small page where the line can be copied to the clipboard. Large size only: under the principle, one short, concrete question for practicing it today, generated once a day, no slogans or cheerleading. Show my principles exactly as written, with no quote marks and no heading, each cited as ~af; long ones can shrink in small, never cut off.",
+ "look": {
+  "level": 3,
+  "style": "Margin rule",
+  "idea": "Today's principle, in large plain words",
+  "hero": "The principle's words, bold, beside a thin margin rule",
+  "archetype": "headline",
+  "palette": "ivory ground, slate ink, gray second ink, green for favorites, blue for Next; slate ground with ivory ink in dark mode",
+  "type": "default, words bold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "changing at local midnight",
+   "every": 1440
+  },
+  {
+   "kind": "poll",
+   "origin": "asked",
+   "words": "generated once a day",
+   "minutes": 60
+  }
+ ]
+}

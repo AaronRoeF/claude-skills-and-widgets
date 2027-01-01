@@ -31,7 +31,7 @@ Each widget here is two small files: `widget.js` (what it draws and does) and `w
 
 | Widget | What it does | Sizes |
 | --- | --- | --- |
-| [Daily Principle](widgets/daily-principle) | One principle or classic quote a day, a Next button, favorites, and a daily practice question | Small, medium, large, extra large, Lock Screen |
+| [Daily Principle](widgets/daily-principle) | One principle or classic quote a day, a Next button, favorites, a copy button, and a daily practice question | Small, medium, large, extra large, Lock Screen |
 
 <p>
   <img src="widgets/daily-principle/preview/small.svg" alt="Daily Principle, small" height="162">
@@ -60,5 +60,6 @@ connectors/check_specs.py     checks that every requirement has a test
 widgets/<name>/widget.js      the widget
 widgets/<name>/widget.json    its manifest
 widgets/<name>/preview/       pictures of each size
+widgets/<name>/copy/          a web page the widget opens, when it has one
 docs/TUTORIAL.md              how to build and install
 ```

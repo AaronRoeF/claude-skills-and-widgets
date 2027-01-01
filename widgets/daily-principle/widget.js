@@ -1,4 +1,4 @@
-// Daily principle: one line a day from Aaron's own principles, plus classic quotes with their author's name.
+// Daily principle: one line a day from Aaron's own principles, cited as ~af, plus classic quotes with their author's name.
 // The palette of aaronfulkerson.com: Ivory, Slate, Green, Blue, Gray.
 const MINE = [
   "How you do anything is how you do everything.", "The grass is greenest where you water it.", "Always optimize for freedom.",
@@ -27,8 +27,9 @@ const QUOTES = [   // the words of others, each with its author's name
   ["Forever is composed of nows.", "Emily Dickinson"], ["Character is destiny.", "Heraclitus"], ["The unexamined life is not worth living.", "Socrates"],
   ["Fortune favors the bold.", "Virgil"], ["Dare to be wise. Begin.", "Horace"], ["Well done is better than well said.", "Benjamin Franklin"],
   ["If there is no struggle, there is no progress.", "Frederick Douglass"], ["To strive, to seek, to find, and not to yield.", "Alfred, Lord Tennyson"]];
-const ALL = [...MINE.map(text => ({ text })), ...QUOTES.map(([text, name]) => ({ text, name }))];
+const ALL = [...MINE.map(text => ({ text, name: "~af" })),...QUOTES.map(([text, name]) => ({ text, name }))];
 const SLATE = "#141413", GREEN = "#10BA87", BLUE = "#00B0FF";
+const COPY = "https://aaronroef.github.io/claude-skills-and-widgets/widgets/daily-principle/copy/#";   // a widget cannot write to the clipboard: this page shows the line with a Copy button
 const P = (light, dark) => ({ light, dark }), FULL = { maxWidth: "infinity", maxHeight: "infinity" }, LEFT = { textAlign: "leading", maxWidth: "infinity", frameAlign: "leading" };
 const GROUND = P("#FAF9F5", SLATE), INK = P(SLATE, "#FAF9F5"), GRAY = P("#5F6368", "#FAF9F5B8"), HEART = P("#0B8A63", GREEN), FAINT = { color: INK, opacity: 0.2 };
 const ROOT = { containerBackground: { linear: [GROUND, GROUND] }, tint: BLUE, color: INK, lineGap: 3, padding: 4, ...FULL };
@@ -104,19 +105,20 @@ widget = {
     const ruled = (w, h, sizes, foot) => HStack({ spacing: 12, height: h, maxWidth: "infinity" }, rule(h),
       foot ? VStack({ align: "leading", spacing: 0, ...FULL }, words(w - 16, h - 20, sizes), Text(seen + " of " + total + " this round", { font: 13, color: GRAY, lineLimit: 1, height: 20, ...LEFT })) : words(w - 16, h, sizes));
     const heart = (size, o = {}) => Button({ action: "fav" }, Icon("heart", { style: fav ? "fill" : undefined, color: fav ? HEART : GRAY, font: 17, width: size, height: size, label: fav ? "Favorite, saved" : "Save as favorite", effect: { value: fav ? 1 : 0 }, ...o }));
+    const copy = (size, o = {}) => Link(COPY + encodeURIComponent(item.text), Icon("copy", { font: 17, color: GRAY, width: size, height: size, label: "Copy quote", ...o }));
     const round = size => Button({ action: "next" }, Icon("arrow-right", { label: "Next", font: 17, weight: "semibold", color: SLATE, width: size, height: size, background: BLUE, clip: "circle" }));
     const next = (height, o = {}) => Button({ action: "next" }, HStack({ spacing: 6, height, padding: { horizontal: 16 }, background: BLUE, clip: "capsule", ...o },
       Text("Next", { font: 15, weight: "semibold", color: SLATE, lineLimit: 1 }), Icon("arrow-right", { font: 17, weight: "semibold", color: SLATE })));
     const asks = Text(question, { font: 17, color: GRAY, lineLimit: 4, minScale: 0.8, height: 96, ...LEFT, frameAlign: "topLeading", hidden: !question });
-    const keys = HStack({ spacing: 8, margin: { trailing: -4, bottom: -4 } }, heart(32, { height: 40, frameAlign: "leading" }), next(40, { maxWidth: "infinity" }));
+    const keys = HStack({ spacing: 8, margin: { trailing: -4, bottom: -4 } }, heart(32, { height: 40, frameAlign: "leading" }), copy(32, { height: 40 }), next(40, { maxWidth: "infinity" }));
     const coming = rows => { const c = JSON.parse(JSON.stringify(s)), list = []; for (let k = 0; k < rows; k++) list.push(ALL[draw(c, ok).cur]);
       return VStack({ align: "leading", spacing: 12 }, Text("Coming next", { font: 15, color: GRAY, lineLimit: 1, ...LEFT }),
         list.map(r => Text(r.text, { font: 15, color: INK, lineLimit: 3, ...LEFT }))); };
     const more = rows => (question ? [asks, Spacer({ minLength: 12, maxHeight: 12 }), rows > 1 ? coming(rows - 1) : null] : coming(rows));   // with no question yet: what comes next
-    if (f === "small") return VStack({ ...ROOT, align: "leading", spacing: 0 }, words(122, 86, [17, 15, 13], 0, 13, 0.85), Spacer({ minLength: 4 }),
+    if (f === "small") return VStack({ ...ROOT, align: "leading", spacing: 0 }, words(122, 86, [17, 15, 13], 0, 13, s.cur < MINE.length ? 0.75 : 0.85), Spacer({ minLength: 4 }),
       HStack({ spacing: 8, margin: { trailing: -4, bottom: -4 } }, heart(32, { frameAlign: "leading" }), Spacer({ minLength: 0 }), round(32)));
     if (f === "medium") return HStack({ ...ROOT, spacing: 12 }, ruled(250, 122, [20, 17, 15], true),
-      VStack({ align: "trailing", spacing: 0, width: 40 }, heart(32, { frameAlign: "topTrailing" }), Spacer({ minLength: 8 }), VStack({ margin: { trailing: -4, bottom: -4 } }, round(40))));
+      VStack({ align: "trailing", spacing: 0, width: 40 }, heart(32, { frameAlign: "topTrailing" }), Spacer({ minLength: 8 }), copy(32), Spacer({ minLength: 8 }), VStack({ margin: { trailing: -4, bottom: -4 } }, round(40))));
     if (f === "extraWide") return HStack({ ...ROOT, spacing: 32, align: "top" },
       VStack({ align: "leading", spacing: 0, ...FULL }, ruled(335, 240, [28, 20, 17]), Spacer({ minLength: 16 }), keys),
       VStack({ align: "leading", spacing: 0, ...FULL, frameAlign: "topLeading" }, more(3), Spacer({ minLength: 0 })));

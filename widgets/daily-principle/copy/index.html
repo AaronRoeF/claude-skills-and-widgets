@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copy a line · Daily Principle</title>
+<style>
+  :root { --ground: #FAF9F5; --ink: #141413; --gray: #5F6368; --green: #0B8A63; --blue: #00B0FF; --faint: rgba(20, 20, 19, 0.12); color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --ground: #141413; --ink: #FAF9F5; --gray: rgba(250, 249, 245, 0.72); --green: #10BA87; --faint: rgba(250, 249, 245, 0.16); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--ground); color: var(--ink); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 24px calc(32px + env(safe-area-inset-bottom)); }
+  .one { border-left: 6px solid var(--green); padding-left: 16px; margin: 0 0 32px; }
+  .one p { margin: 0; font-size: 28px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+  .by { margin-top: 8px; color: var(--gray); font-size: 17px; font-weight: 400; }
+  button.copy { width: 100%; height: 52px; border: 0; border-radius: 26px; background: var(--blue); color: #141413; font: inherit; font-weight: 600; cursor: pointer; }
+  button.copy.done { background: var(--green); color: #fff; }
+  @media (prefers-color-scheme: dark) { button.copy.done { color: #141413; } }
+  .note { margin: 16px 0 0; color: var(--gray); font-size: 15px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  ul { list-style: none; margin: 24px 0 0; padding: 0; }
+  li button { display: block; width: 100%; text-align: left; padding: 14px 0; border: 0; border-top: 1px solid var(--faint); background: none; color: inherit; font: inherit; cursor: pointer; }
+  li button span { display: block; color: var(--gray); font-size: 15px; }
+  li button.done span { color: var(--green); }
+  a { color: inherit; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <section id="single" hidden>
+    <div class="one"><p id="text"></p><div class="by" id="by"></div></div>
+    <button class="copy" id="copy" type="button">Copy</button>
+    <p class="note" id="note"></p>
+  </section>
+  <section id="list" hidden>
+    <h1>Daily Principle</h1>
+    <p class="note" style="margin-top:0">Tap a line to copy it.</p>
+    <ul id="rows"></ul>
+  </section>
+  <p class="note" id="status">Loading…</p>
+</main>
+<script>
+  // The widget opens this page with the line after the #. Only a line that is in quotes.json is shown, so a link cannot put other words here.
+  const $ = id => document.getElementById(id);
+  const cite = q => (q.author === "af" ? "~af" : "— " + q.author);
+  const whole = q => q.text + " " + cite(q);
+  async function put(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    const area = document.createElement("textarea");
+    area.value = text; area.setAttribute("readonly", ""); area.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(area); area.select(); area.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    area.remove(); return ok;
+  }
+  function wanted() { try { return decodeURIComponent(location.hash.slice(1)).trim(); } catch (e) { return ""; } }
+  function show(quotes) {
+    const want = wanted(), q = want && quotes.find(x => x.text === want);
+    $("status").hidden = true; $("single").hidden = !q; $("list").hidden = !!q;
+    if (q) {
+      $("text").textContent = q.text; $("by").textContent = cite(q); $("note").textContent = "";
+      const b = $("copy"); b.textContent = "Copy"; b.classList.remove("done");
+      b.onclick = async () => { const ok = await put(whole(q)); b.textContent = ok ? "Copied" : "Copy"; b.classList.toggle("done", ok);
+        $("note").textContent = ok ? "It's on your clipboard. You can close this page." : "Copying was blocked. Touch and hold the line to copy it."; };
+      return;
+    }
+    if (want) { $("status").hidden = false; $("status").textContent = "That line isn't in the library yet. Here are the ones that are."; }
+    const rows = $("rows"); rows.textContent = "";
+    for (const x of quotes) {
+      const li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("span");
+      b.type = "button"; b.textContent = x.text; s.textContent = cite(x); b.appendChild(s);
+      b.onclick = async () => { const ok = await put(whole(x)); if (!ok) return; b.classList.add("done"); s.textContent = "Copied";
+        setTimeout(() => { b.classList.remove("done"); s.textContent = cite(x); }, 1600); };
+      li.appendChild(b); rows.appendChild(li);
+    }
+  }
+  fetch("../quotes.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(quotes => { show(quotes); addEventListener("hashchange", () => show(quotes)); })
+    .catch(() => { $("status").textContent = "The lines could not be loaded. Try again in a moment."; });
+</script>
+</body>
+</html>
