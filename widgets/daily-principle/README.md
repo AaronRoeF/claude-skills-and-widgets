@@ -1,8 +1,8 @@
 # Daily Principle
 
-One line a day: af's 42 life principles, mixed with 22 classic quotes that carry their author's name.
+One line a day: 42 principles shown with no name, mixed with 22 classic quotes that carry their author's name.
 
-By **af** ([aaronfulkerson.com](https://aaronfulkerson.com)). The principles are his own words.
+Widget by **af** ([aaronfulkerson.com](https://aaronfulkerson.com)). The 42 principles are a personal list. Some echo sayings that have been around a long time, so none of them carries an author's name. A name appears only where the author is verified.
 
 <p>
   <img src="preview/small.svg" alt="Small" height="162">
@@ -30,7 +30,7 @@ af's palette, from [aaronfulkerson.com](https://aaronfulkerson.com): ivory `#FAF
 
 ## Copy page
 
-`copy/index.html` is a static page served by GitHub Pages. The widget links to it with the line after the `#`; the page shows that line and copies it with its credit, such as `Think big. Live simply. ~af`. Opened with no line, it lists every line, each one tap to copy.
+`copy/index.html` is a static page served by GitHub Pages. The widget links to it with the line after the `#`; the page shows that line and copies it, with the author's name when it has one, such as `Simplify, simplify. — Henry David Thoreau`. A principle copies as the line alone. Opened with no line, it lists every line, each one tap to copy.
 
 The page shows only lines found in `quotes.json`, so a link cannot put other words on it. `quotes.json` is written from `widget.js`:
 
@@ -48,6 +48,6 @@ Replace the `MINE` array at the top of `widget.js` with your own lines, and edit
 
 - `widget.js`: the widget
 - `widget.json`: name, original request, look, and update schedule
-- `quotes.json`: every line with its author, written by `quotes.mjs`
+- `quotes.json`: every line, with its author where one is verified, written by `quotes.mjs`
 - `copy/index.html`: the copy page
 - `preview/`: a picture of each size, with sample values

@@ -43,8 +43,8 @@
 <script>
   // The widget opens this page with the line after the #. Only a line that is in quotes.json is shown, so a link cannot put other words here.
   const $ = id => document.getElementById(id);
-  const cite = q => (q.author === "af" ? "~af" : "— " + q.author);
-  const whole = q => q.text + " " + cite(q);
+  const cite = q => (q.author ? "— " + q.author : "");   // a line with no verified author has no credit
+  const whole = q => (q.author ? q.text + " " + cite(q) : q.text);
   async function put(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
     const area = document.createElement("textarea");

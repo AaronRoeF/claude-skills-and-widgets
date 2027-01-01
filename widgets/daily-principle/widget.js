@@ -1,4 +1,4 @@
-// Daily principle: one line a day from Aaron's own principles, cited as ~af, plus classic quotes with their author's name.
+// Daily principle: one line a day from a list of principles shown with no name, plus classic quotes with their author's name.
 // The palette of aaronfulkerson.com: Ivory, Slate, Green, Blue, Gray.
 const MINE = [
   "How you do anything is how you do everything.", "The grass is greenest where you water it.", "Always optimize for freedom.",
@@ -27,7 +27,7 @@ const QUOTES = [   // the words of others, each with its author's name
   ["Forever is composed of nows.", "Emily Dickinson"], ["Character is destiny.", "Heraclitus"], ["The unexamined life is not worth living.", "Socrates"],
   ["Fortune favors the bold.", "Virgil"], ["Dare to be wise. Begin.", "Horace"], ["Well done is better than well said.", "Benjamin Franklin"],
   ["If there is no struggle, there is no progress.", "Frederick Douglass"], ["To strive, to seek, to find, and not to yield.", "Alfred, Lord Tennyson"]];
-const ALL = [...MINE.map(text => ({ text, name: "~af" })),...QUOTES.map(([text, name]) => ({ text, name }))];
+const ALL = [...MINE.map(text => ({ text })), ...QUOTES.map(([text, name]) => ({ text, name }))];   // a line with no verified author carries no name
 const SLATE = "#141413", GREEN = "#10BA87", BLUE = "#00B0FF";
 const COPY = "https://aaronroef.github.io/claude-skills-and-widgets/widgets/daily-principle/copy/#";   // a widget cannot write to the clipboard: this page shows the line with a Copy button
 const P = (light, dark) => ({ light, dark }), FULL = { maxWidth: "infinity", maxHeight: "infinity" }, LEFT = { textAlign: "leading", maxWidth: "infinity", frameAlign: "leading" };

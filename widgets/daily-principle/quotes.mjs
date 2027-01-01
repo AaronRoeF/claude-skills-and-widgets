@@ -7,6 +7,6 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const source = readFileSync(join(here, "widget.js"), "utf8");
 const { MINE, QUOTES } = new Function("var widget;\n" + source + "\nreturn { MINE, QUOTES };")();
-const all = [...MINE.map(text => ({ text, author: "af" })), ...QUOTES.map(([text, author]) => ({ text, author }))];
+const all = [...MINE.map(text => ({ text, author: "" })), ...QUOTES.map(([text, author]) => ({ text, author }))];
 writeFileSync(join(here, "quotes.json"), JSON.stringify(all, null, 1) + "\n");
 console.log(all.length + " lines written to quotes.json");
