@@ -1,0 +1,26 @@
+{
+ "skill": "a2283bac.9448e411",
+ "harness": "1.1",
+ "name": "Meditation Streak",
+ "prompt": "Meditation streak widget: a daily check-off for my breathing meditation on affirmations, with a streak and a grid of recent days. Mark past days too. Show the whole week; switch views between the week, weekly counts for a month, and monthly counts for 6 months, and step back in time in each. Animate the check, and use a zen affirmative word in place of Done.",
+ "look": {
+  "level": 3,
+  "style": "Mala of days",
+  "idea": "How many days in a row you've sat",
+  "hero": "Streak in days over a mala of beads",
+  "archetype": "dots",
+  "palette": "aaronfulkerson.com: ivory ground, slate ink, green beads, blue key",
+  "type": "rounded, hero 34"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

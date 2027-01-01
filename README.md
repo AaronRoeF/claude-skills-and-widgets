@@ -32,6 +32,7 @@ Each widget here is two small files: `widget.js` (what it draws and does) and `w
 | Widget | What it does | Sizes |
 | --- | --- | --- |
 | [Daily Principle](widgets/daily-principle) | One principle or classic quote a day, a Next button, favorites, a copy button, and a daily practice question | Small, medium, large, extra large, Lock Screen |
+| [Meditation Streak](widgets/meditation-streak) | One tap to mark that you sat today, a streak, and week, month and six-month views. Mark past days too | Small, medium, large, extra large, Lock Screen, Control Center |
 
 <p>
   <img src="widgets/daily-principle/preview/small.svg" alt="Daily Principle, small" height="162">
@@ -62,4 +63,5 @@ widgets/<name>/widget.json    its manifest
 widgets/<name>/preview/       pictures of each size
 widgets/<name>/copy/          a web page the widget opens, when it has one
 docs/TUTORIAL.md              how to build and install
+docs/README-TEMPLATE.md       the Why, How, What shape every README here follows
 ```
